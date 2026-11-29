@@ -1,5 +1,7 @@
 # Overprint
 
+[Open the live print studio](https://kim2choi.github.io/overprint/)
+
 Overprint is a four-color print studio for the desktop browser. Hide the magenta plate and the grapefruit’s red flesh turns yellow. Drag the plate out of alignment and color fringes appear along the lettering.
 
 ![Overprint showing ink separation and registration on the Citrus poster](preview.webp)
