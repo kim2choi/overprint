@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Overprint renderer test</title>
+<pre id="result">Testing…</pre>
+<script src="../engine.js"></script>
+<script>
+  const canvas = document.createElement('canvas');
+  canvas.width = 68;
+  canvas.height = 44;
+  const g = canvas.getContext('2d');
+  g.fillStyle = 'white';
+  g.fillRect(0, 0, 68, 44);
+  g.fillStyle = '#4a4a4a';
+  g.fillRect(18, 14, 24, 16);
+
+  const engine = PrintEngine.prepare(canvas);
+  const target = document.createElement('canvas');
+  const plates = Array.from({ length: 4 }, () => ({ on: false, x: 0, y: 0 }));
+  function render() {
+    engine.render(target, { plates, spacing: 5, halftone: true });
+    return target.getContext('2d').getImageData(0, 0, 68, 44).data;
+  }
+  function assert(value, description) {
+    if (!value) throw new Error(description);
+  }
+
+  try {
+    const blank = render();
+    for (let i = 0; i < 3; i++) plates[i].on = true;
+    const noKey = render();
+    assert(noKey.every((v, i) => v === blank[i]), 'Neutral tones must belong to the black plate');
+    plates[3].on = true;
+    const aligned = render();
+    assert(aligned.some((v, i) => v !== blank[i]), 'The black plate must contain the rectangle');
+    plates[3].x = 7;
+    const moved = render();
+    for (let y = 0; y < 44; y++) {
+      for (let x = 7; x < 68; x++) {
+        for (let c = 0; c < 4; c++) {
+          const at = (y * 68 + x) * 4 + c;
+          assert(moved[at] === aligned[at - 28], 'Registration must translate the screened ink exactly');
+        }
+      }
+    }
+    plates[3].x = 0;
+    assert(render().every((v, i) => v === aligned[i]), 'Reset must restore the same pixels');
+    document.getElementById('result').textContent = 'Passed';
+  } catch (error) {
+    document.getElementById('result').textContent = String(error);
+    throw error;
+  }
+</script>
+</html>

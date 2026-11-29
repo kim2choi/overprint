@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f6">
+  <title>Overprint — Print room</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="specimen.js"></script>
+  <script defer src="artwork.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="bench.js"></script>
+  <script defer src="controls.js"></script>
+</head>
+<body>
+  <header class="appbar">
+    <h1><span class="printmark" aria-hidden="true"><i></i><i></i><i></i></span>Overprint</h1>
+    <div class="document-name"><span aria-hidden="true">/</span><span id="filename">Citrus</span></div>
+    <div class="actions">
+      <button id="open" class="action"><span class="ico folder" aria-hidden="true"></span>Open image</button>
+      <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+      <button id="save" class="action primary" disabled><span class="ico download" aria-hidden="true"></span>Export PNG</button>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <section class="proofing" aria-label="Print preview">
+      <div class="proof-tools">
+        <div class="switcher" role="group" aria-label="Preview mode">
+          <button id="view-print" aria-pressed="true"><i class="tiny-screen" aria-hidden="true"></i>Print</button>
+          <button id="view-original" aria-pressed="false">Original</button>
+        </div>
+        <button id="zoom" class="zoom"><span class="ico fit" aria-hidden="true"></span><span data-zoom-label>Fit</span></button>
+      </div>
+      <div class="bed">
+        <span class="ruler-unit" aria-hidden="true">PX</span>
+        <canvas id="ruler-x" aria-hidden="true"></canvas>
+        <canvas id="ruler-y" aria-hidden="true"></canvas>
+        <div id="stage" tabindex="0" aria-label="Print registration. Use arrow keys to move the selected plate.">
+          <div id="sheet"><canvas id="proof" width="1080" height="820" role="img" aria-label="Current print proof"></canvas></div>
+        </div>
+      </div>
+      <footer class="bench-status">
+        <span><b class="move" aria-hidden="true">✥</b><span id="drag-hint">Drag to move Magenta</span></span>
+        <span class="dimensions">1080 × 820 <span>px</span></span>
+      </footer>
+    </section>
+
+    <aside class="inspector" aria-label="Print settings">
+      <section class="inks">
+        <div class="section-top"><h2>Ink plates</h2><span id="ink-count" class="readout">4 / 4</span></div>
+        <div id="plate-list" role="group" aria-label="Ink plates">
+          <div data-plate="0"><button type="button" data-select><b class="swatch">C</b>Cyan</button><button type="button" data-toggle aria-label="Cyan plate visibility" aria-pressed="true"><span class="eye" aria-hidden="true"></span></button></div>
+          <div data-plate="1" class="is-active"><button type="button" data-select><b class="swatch">M</b>Magenta</button><button type="button" data-toggle aria-label="Magenta plate visibility" aria-pressed="true"><span class="eye" aria-hidden="true"></span></button></div>
+          <div data-plate="2"><button type="button" data-select><b class="swatch">Y</b>Yellow</button><button type="button" data-toggle aria-label="Yellow plate visibility" aria-pressed="true"><span class="eye" aria-hidden="true"></span></button></div>
+          <div data-plate="3"><button type="button" data-select><b class="swatch">K</b>Black</button><button type="button" data-toggle aria-label="Black plate visibility" aria-pressed="true"><span class="eye" aria-hidden="true"></span></button></div>
+        </div>
+      </section>
+
+      <section class="setting">
+        <div class="section-top"><h3><label for="spacing">Dot spacing</label></h3><output for="spacing" id="spacing-value" class="readout">5 px</output></div>
+        <input id="spacing" type="range" min="3" max="12" step="1" value="5">
+        <div class="range-ends" aria-hidden="true"><span>Fine</span><span>Coarse</span></div>
+      </section>
+
+      <section class="setting">
+        <div class="section-top"><h3>Registration</h3><span id="active-ink" class="active-ink" data-ink="1">Magenta</span></div>
+        <div class="offsets">
+          <label><b>X</b><input type="number" id="offset-x" min="-32" max="32" value="0" aria-label="Horizontal offset"><span>px</span></label>
+          <label><b>Y</b><input type="number" id="offset-y" min="-32" max="32" value="0" aria-label="Vertical offset"><span>px</span></label>
+        </div>
+      </section>
+
+      <section class="setting loupe-panel">
+        <div class="section-top"><h3>Loupe</h3><span class="readout">6×</span></div>
+        <div class="loupe-glass"><canvas id="loupe" aria-label="Magnified print detail"></canvas><i aria-hidden="true"></i></div>
+      </section>
+
+      <div class="reset-area"><button id="reset"><b aria-hidden="true">↺</b>Reset settings</button></div>
+    </aside>
+  </main>
+  <p id="status" role="status" aria-live="polite"></p>
+</body>
+</html>
